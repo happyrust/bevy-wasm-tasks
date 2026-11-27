@@ -67,7 +67,9 @@ impl<'a> MainThreadContext<'a> {
         Output: Send + 'static,
     {
         let mut state = SystemState::<P>::new(self.world);
-        let data = state.get_mut(self.world);
+        let data = state
+            .get_mut(self.world)
+            .expect("system parameters of a main thread callback must be available");
         let output = f(data);
         state.apply(self.world);
         output

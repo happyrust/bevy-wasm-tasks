@@ -182,7 +182,9 @@ impl Plugin for TasksPlugin {
             .insert_resource((self.make_runtime)());
 
         let mut system = SystemState::<Tasks>::new(app.world_mut());
-        let tasks = system.get(app.world());
+        let tasks = system
+            .get(app.world())
+            .expect("TasksPlugin inserts every resource that Tasks reads");
         let task_context = tasks.task_context();
         drop(system);
         app.insert_resource(task_context);
